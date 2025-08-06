@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prediction Result</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Same CSS as your form page for consistency */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f5f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 48px;
+    }
+    .formbold-main-wrapper {
+      background: white;
+      padding: 40px;
+      max-width: 570px;
+      width: 100%;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+      border-radius: 12px;
+      text-align: center;
+    }
+    .formbold-img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: contain;
+      margin-bottom: 30px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    h2.formbold-form-title {
+      font-weight: 700;
+      font-size: 24px;
+      color: #0f2137;
+      margin-bottom: 20px;
+    }
+    p.formbold-form-description {
+      font-size: 18px;
+      color: #4a4a4a;
+      margin-bottom: 30px;
+    }
+    p.formbold-form-description strong {
+      color: #6a64f1; /* your primary color */
+    }
+    .formbold-btn-wrapper {
+      margin-top: 10px;
+    }
+    a.formbold-btn {
+      display: inline-block;
+      font-size: 16px;
+      border-radius: 5px;
+      padding: 14px 25px;
+      font-weight: 500;
+      background-color: #6a64f1;
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+      transition: box-shadow 0.3s ease;
+    }
+    a.formbold-btn:hover {
+      box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.05);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="formbold-main-wrapper">
+    <img
+      src="{{ url_for('static', filename='images/vault.svg') }}"
+      alt="Result Illustration"
+      class="formbold-img"
+    />
+    <h2 class="formbold-form-title">Loan Prediction Result</h2>
+    <p class="formbold-form-description">
+      The loan approval prediction result is:
+      <strong>{{ prediction }}</strong>
+    </p>
+    <div class="formbold-btn-wrapper">
+	<a href="{{ url_for('home') }}" class="formbold-btn">Back to Home</a>
+    </div>
+  </div>
+</body>
+
+</html>

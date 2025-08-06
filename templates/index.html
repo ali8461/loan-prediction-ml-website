@@ -1,0 +1,356 @@
+<!-- Include this where you need the form -->
+<div class="formbold-main-wrapper">
+  <div class="formbold-form-wrapper">
+    <img src="{{ url_for('static', filename='images/vault.svg') }}" alt="My Image" class="formbold-img">
+
+      <!-- Applicant Name -->
+      <div class="formbold-mb-3">
+        <label for="ApplicantName" class="formbold-form-label">Applicant Name <span class="req">*</span></label>
+        <input type="text" name="ApplicantName" id="ApplicantName" placeholder="Your name" class="formbold-form-input" required />
+      </div>
+
+      <!-- Phone Number -->
+      <div class="formbold-mb-3">
+        <label for="phoneNumber" class="formbold-form-label">Phone Number <span class="req">*</span></label>
+        <input type="tel" name="phoneNumber" id="phoneNumber" placeholder="(+20) 000-000-0000" class="formbold-form-input" required />
+      </div>
+
+      <!-- Email -->
+      <div class="formbold-mb-3">
+        <label for="EmailAddress" class="formbold-form-label">Email <span class="req">*</span></label>
+        <input type="email" name="EmailAddress" id="EmailAddress" placeholder="example@example.com" class="formbold-form-input" required />
+      </div>
+    <form action="{{ url_for('predict') }}" method="POST">
+<!-- Income Inputs -->
+<div class="formbold-input-flex">
+  <div>
+    <label for="ApplicantIncome" class="formbold-form-label">Applicant Income (monthly) <span class="req">*</span></label>
+    <input type="number" name="ApplicantIncome" id="ApplicantIncome" placeholder="0$" class="formbold-form-input" required min="0" />
+  </div>
+  <div>
+    <label for="CoapplicantIncome" class="formbold-form-label">Co‑Applicant Income (monthly) <span class="req">*</span></label>
+    <input type="number" name="CoapplicantIncome" id="CoapplicantIncome" placeholder="0$" class="formbold-form-input" required min="0" />
+  </div>
+</div>
+
+<!-- Loan Amount Inputs -->
+<div class="formbold-input-flex">
+  <div>
+    <label for="LoanAmount" class="formbold-form-label">Loan Amount (in thousands) <span class="req">*</span></label>
+    <input type="number" name="LoanAmount" id="LoanAmount" placeholder="0$" class="formbold-form-input" required min="0" />
+  </div>
+  <div>
+    <label for="Loan_Amount_Term" class="formbold-form-label">Loan Term (months) <span class="req">*</span></label>
+    <input type="number" name="Loan_Amount_Term" id="Loan_Amount_Term" placeholder="0" class="formbold-form-input" required min="0" />
+  </div>
+</div>
+
+
+      <!-- Credit History & Gender -->
+      <div class="formbold-input-flex">
+        <div>
+          <label for="Credit_History" class="formbold-form-label">Credit History <span class="req">*</span></label>
+          <select name="Credit_History" id="Credit_History" class="formbold-form-input" required>
+            <option value="">Please Select</option>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+          </select>
+        </div>
+        <div>
+          <label for="Gender" class="formbold-form-label">Gender <span class="req">*</span></label>
+          <select name="Gender" id="Gender" class="formbold-form-input" required>
+            <option value="">Please Select</option>
+            <option value="1">Male</option>
+            <option value="0">Female</option>
+          </select>
+        </div>
+      </div>
+
+<!-- Dependents -->
+<div class="formbold-input-flex">
+  <div>
+    <label for="Dependents_0" class="formbold-form-label">Dependents (0)</label>
+    <select name="Dependents_0" id="Dependents_0" class="formbold-form-input" required>
+      <option value="0">Please Select</option>
+      <option value="1">Yes</option>
+      <option value="0">No</option>
+    </select>
+  </div>
+  <div>
+    <label for="Dependents_1" class="formbold-form-label">Dependents (1)</label>
+    <select name="Dependents_1" id="Dependents_1" class="formbold-form-input" required>
+      <option value="0">Please Select</option>
+      <option value="1">Yes</option>
+      <option value="0">No</option>
+    </select>
+  </div>
+</div>
+
+<div class="formbold-input-flex">
+  <div>
+    <label for="Dependents_2" class="formbold-form-label">Dependents (2)</label>
+    <select name="Dependents_2" id="Dependents_2" class="formbold-form-input" required>
+      <option value="0">Please Select</option>
+      <option value="1">Yes</option>
+      <option value="0">No</option>
+    </select>
+  </div>
+  <div>
+    <label for="Dependents_3+" class="formbold-form-label">Dependents (3+)</label>
+    <select name="Dependents_3+" id="Dependents_3+" class="formbold-form-input" required>
+      <option value="0">Please Select</option>
+      <option value="1">Yes</option>
+      <option value="0">No</option>
+    </select>
+  </div>
+</div>
+
+
+      <!-- Marital Status & Education -->
+      <div class="formbold-input-flex">
+        <div>
+          <label for="Married" class="formbold-form-label">Marital Status <span class="req">*</span></label>
+          <select name="Married" id="Married" class="formbold-form-input" required>
+            <option value="">Please Select</option>
+            <option value="1">Yes (Married)</option>
+            <option value="0">No (Single)</option>
+          </select>
+        </div>
+        <div>
+          <label for="Education" class="formbold-form-label">Education <span class="req">*</span></label>
+          <select name="Education" id="Education" class="formbold-form-input" required>
+            <option value="">Please Select</option>
+            <option value="1">Graduate</option>
+            <option value="0">Not Graduate</option>
+          </select>
+        </div>
+      </div>
+
+<!-- Self Employed & Property Area -->
+<div class="formbold-input-flex">
+  <div>
+    <label for="Self_Employed" class="formbold-form-label">Self Employed <span class="req">*</span></label>
+    <select name="Self_Employed" id="Self_Employed" class="formbold-form-input" required>
+      <option value="">Please Select</option>
+      <option value="1">Yes</option>
+      <option value="0">No</option>
+    </select>
+  </div>
+  <div>
+    <label for="Property_Area_Rural" class="formbold-form-label">Property Area (Rural)</label>
+    <select name="Property_Area_Rural" id="Property_Area_Rural" class="formbold-form-input" required>
+      <option value="">Please Select</option>
+      <option value="1">Yes</option>
+      <option value="0">No</option>
+    </select>
+  </div>
+</div>
+
+<div class="formbold-input-flex">
+  <div>
+    <label for="Property_Area_Semiurban" class="formbold-form-label">Property Area (Semiurban)</label>
+    <select name="Property_Area_Semiurban" id="Property_Area_Semiurban" class="formbold-form-input" required>
+      <option value="">Please Select</option>
+      <option value="1">Yes</option>
+      <option value="0">No</option>
+    </select>
+  </div>
+  <div>
+    <label for="Property_Area_Urban" class="formbold-form-label">Property Area (Urban)</label>
+    <select name="Property_Area_Urban" id="Property_Area_Urban" class="formbold-form-input" required>
+      <option value="">Please Select</option>
+      <option value="1">Yes</option>
+      <option value="0">No</option>
+    </select>
+  </div>
+</div>
+
+
+      <!-- Submit Button -->
+      <button class="formbold-btn">Submit</button>
+    </form>
+  </div>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+  .formbold-mb-3 {
+    margin-bottom: 15px;
+  }
+  .formbold-relative {
+    position: relative;
+  }
+  .formbold-opacity-0 {
+    opacity: 0;
+  }
+  .formbold-stroke-current {
+    stroke: #ffffff;
+    z-index: 999;
+  }
+  #supportCheckbox:checked ~ div span {
+    opacity: 1;
+  }
+  #supportCheckbox:checked ~ div {
+    background: #6a64f1;
+    border-color: #6a64f1;
+  }
+
+  .formbold-main-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+  }
+
+  .formbold-form-wrapper {
+    margin: 0 auto;
+    max-width: 570px;
+    width: 100%;
+    background: white;
+    padding: 40px;
+  }
+
+  .formbold-img {
+    display: block;
+    width: 100%;       /* Makes image span full form width */
+    max-height: 250px; /* Optional: limit vertical height */
+    object-fit: contain; /* Maintains aspect ratio */
+    margin-bottom: 30px;
+  }
+
+  .formbold-input-wrapp > div {
+    display: flex;
+    gap: 20px;
+  }
+
+  .formbold-input-flex {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+  }
+  .formbold-input-flex > div {
+    width: 50%;
+  }
+  .formbold-form-input {
+    width: 100%;
+    padding: 13px 22px;
+    border-radius: 5px;
+    border: 1px solid #dde3ec;
+    background: #ffffff;
+    font-weight: 500;
+    font-size: 16px;
+    color: #536387;
+    outline: none;
+    resize: none;
+  }
+  .formbold-form-input::placeholder,
+  select.formbold-form-input,
+  .formbold-form-input[type='date']::-webkit-datetime-edit-text,
+  .formbold-form-input[type='date']::-webkit-datetime-edit-month-field,
+  .formbold-form-input[type='date']::-webkit-datetime-edit-day-field,
+  .formbold-form-input[type='date']::-webkit-datetime-edit-year-field {
+    color: rgba(83, 99, 135, 0.5);
+  }
+
+  .formbold-form-input:focus {
+    border-color: #6a64f1;
+    box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.05);
+  }
+  .formbold-form-label {
+    color: #536387;
+    font-size: 14px;
+    line-height: 24px;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .formbold-checkbox-label {
+    display: flex;
+    cursor: pointer;
+    user-select: none;
+    font-size: 16px;
+    line-height: 24px;
+    color: #536387;
+  }
+  .formbold-checkbox-label a {
+    margin-left: 5px;
+    color: #6a64f1;
+  }
+  .formbold-input-checkbox {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+  .formbold-checkbox-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-right: 16px;
+    margin-top: 2px;
+    border: 0.7px solid #dde3ec;
+    border-radius: 3px;
+  }
+
+  .formbold-form-file {
+    padding: 12px;
+    font-size: 14px;
+    line-height: 24px;
+    color: rgba(83, 99, 135, 0.5);
+  }
+  .formbold-form-file::-webkit-file-upload-button {
+    display: none;
+  }
+  .formbold-form-file:before {
+    content: 'Upload';
+    display: inline-block;
+    background: #EEEEEE;
+    border: 0.5px solid #E7E7E7;
+    border-radius: 3px;
+    padding: 3px 12px;
+    outline: none;
+    white-space: nowrap;
+    -webkit-user-select: none;
+    cursor: pointer;
+    color: #637381;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    margin-right: 10px;
+  }
+
+  .formbold-btn {
+    font-size: 16px;
+    border-radius: 5px;
+    padding: 14px 25px;
+    border: none;
+    font-weight: 500;
+    background-color: #6a64f1;
+    color: white;
+    cursor: pointer;
+    margin-top: 25px;
+  }
+  .formbold-btn:hover {
+    box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .formbold-w-45 {
+    width: 45%;
+  }
+</style>
+
